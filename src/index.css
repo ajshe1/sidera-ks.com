@@ -1,13 +1,45 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base */
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-night text-slate-200 antialiased; }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Components */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold
+           bg-primary-600 hover:bg-primary-700 text-white transition shadow-soft;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold
+           bg-white/5 hover:bg-white/10 text-white border border-white/10 transition shadow-soft;
+  }
+  .chip {
+    @apply px-3 py-1 rounded-full text-sm bg-white/5 border border-white/10;
+  }
+}
+
+/* Subtle glass & glow helpers */
+.glass {
+  background-color: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.4);
+}
+
+.bg-hero {
+  background:
+    radial-gradient(900px 400px at 80% -10%, rgba(59, 130, 246, 0.25), transparent 70%),
+    radial-gradient(600px 300px at 10% 0%, rgba(34, 211, 238, 0.20), transparent 70%);
+}
+
+/* Make native <select> dropdown options readable on dark theme */
+select option {
+  color: #0f172a;          /* dark text */
+  background-color: #ffffff;
 }
